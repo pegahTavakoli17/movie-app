@@ -9,6 +9,7 @@ export type Paginated<T> = {
   info: PageInfo;
 };
 
+
 export class ApiError extends Error {
   status: number;
 
