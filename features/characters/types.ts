@@ -16,7 +16,7 @@ export type Character = {
   episode: string[];
 };
 
-export type characterResponse = {
+export type CharacterResponse = {
   info: PageInfo;
   results: Character[];
 };
