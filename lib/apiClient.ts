@@ -1,10 +1,25 @@
+import { ApiError } from "@/types/api";
 import { env } from "./env";
 const BASE_URL = env.RICKMORTY_API_URL;
+const TIMEOUT_MS = 60_000;
+//60 ثانیه 
 export async function apiClient<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`, init);
+  let res:Response;
+  try{
+    res=await fetch(`${BASE_URL}${path}`, {...init,signal:AbortSignal.timeout(TIMEOUT_MS)});
+  }
+  catch(error){
+      if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new ApiError("timeout",null, "Request timed out");
+    }
+    throw new ApiError("network",null, "Network error");
+  }
+if(!res.ok){
+  throw new ApiError('http', res.status,`Request failed: ${res.status}`)
+}
   return res.json() as Promise<T>;
 }
 // <T>
@@ -16,3 +31,8 @@ export async function apiClient<T>(
 // یک تایپ داخلی هست برای آرگومان دوم 
 // fetch 
 
+
+// اگر به هر دلیلی درخواست به سرور نرسه یا سرور جوابی نده میفته تو catch 
+// اگر سرور جواب بده ولی جوابش مناسب نباشه و status 200-299
+// نباشه، میره تو فرایند 
+// (!res.ok)
