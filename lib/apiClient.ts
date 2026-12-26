@@ -1,10 +1,15 @@
 import { ApiError } from "@/types/api";
 import { env } from "./env";
+import { ZodType } from "zod";
 const BASE_URL = env.RICKMORTY_API_URL;
 const TIMEOUT_MS = 60_000;
 //60 ثانیه 
 export async function apiClient<T>(
   path: string,
+schema:ZodType<T>,
+// zodType 
+// تایپ کلی اسکما هست که خروجی اش دقیقا 
+// T هست
   init?: RequestInit,
 ): Promise<T> {
   let res:Response;
@@ -20,7 +25,8 @@ export async function apiClient<T>(
 if(!res.ok){
   throw new ApiError('http', res.status,`Request failed: ${res.status}`)
 }
-  return res.json() as Promise<T>;
+const json:unknown=await res.json()
+  return schema.parse(json);
 }
 // <T>
 // Generic 

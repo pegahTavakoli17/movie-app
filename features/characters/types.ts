@@ -1,22 +1,8 @@
-import { PageInfo } from "@/types/api";
+import z from "zod";
+import { characterStatusSchema,characterSchema, charactersResponseSchema } from "./schema";
 
-export type CharacterStatus = "Alive" | "Dead" | "unknown";
+export type CharacterStatus = z.infer<typeof characterStatusSchema>;
 
-export type Character = {
-  id: number;
-  name: string;
-  status: CharacterStatus;
-  species: string;
-  gender: string;
-  origin: {
-    name: string;
-    url: string;
-  };
-  image: string;
-  episode: string[];
-};
+export type Character = z.infer<typeof characterSchema>;
 
-export type CharacterResponse = {
-  info: PageInfo;
-  results: Character[];
-};
+export type CharactersResponse = z.infer<typeof charactersResponseSchema>

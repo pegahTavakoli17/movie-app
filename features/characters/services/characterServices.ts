@@ -1,11 +1,11 @@
+import { CharactersResponse ,Character} from './../types';
 import { apiClient } from "@/lib/apiClient";
-import { CharacterResponse,Character } from "../types";
 import { CHARACTER_ENDPOINTS } from "../endpoints";
-
-export  function getCharacters(page=1):Promise <CharacterResponse>{
-  return apiClient<CharacterResponse>(`${CHARACTER_ENDPOINTS.list}?page=${page}`);
+import { characterSchema, charactersResponseSchema } from '../schema';
+export  function getCharacters(page=1):Promise <CharactersResponse>{
+  return apiClient(`${CHARACTER_ENDPOINTS.list}?page=${page}`,charactersResponseSchema);
 };
 
 export function getCharacter(id:number):Promise<Character>{
-    return apiClient<Character>(CHARACTER_ENDPOINTS.detail(id))
+    return apiClient(CHARACTER_ENDPOINTS.detail(id),characterSchema)
 }
